@@ -1,5 +1,5 @@
 from django.conf import settings
-
+#Lab 2 task 2 ex 6
 def procesare(request):
     return {
         'optiuni_meniu':["acasa","despre","produse"],

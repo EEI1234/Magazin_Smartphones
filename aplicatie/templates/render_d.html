@@ -1,0 +1,17 @@
+{% extends 'baza_task_extra.html' %}
+
+{% block title %}Operatii d{% endblock %}
+
+{% block content %}
+    {% if lista_html %}
+    <section>
+        <ul>
+            {% for elem in  lista_html%}
+            <li>
+                <strong>{{elem}}</strong>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+{% endblock %}

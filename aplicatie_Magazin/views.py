@@ -192,12 +192,13 @@ def afis_log(request):
     
     accesari = request.GET.get('accesari')
     #Lab 2 ex 2 - pagina cand primeste accesari=nr(string), afiseaza si nr accesari de cand a pornit
-    #            - pagina primeste iduri=2,3&iduri=5&iduri=4,2,1 + dubluri=true pt a se vedea si nr repetate
+    #           - pagina primeste iduri=2,3&iduri=5&iduri=4,2,1 + dubluri=true pt a se vedea si nr repetate
     sectiune_suplimentara = (accesari == "nr")
     #Lab 2 ex 3 - pagina cand primeste accesari=detalii, afiseaza ca ul data si ora la care s-a facut accesarea.
-    #            - pagina are si o sectiune parametrii care arata parametrii primiti si numele lor
+    #           - pagina are si o sectiune parametrii care arata parametrii primiti si numele lor
     sectiune_detalii = (accesari == "detalii")
-    #Lab 2 ex 4
+    #Lab 2 ex 4 - pagina cand primeste tabel=tot, afiseaza toti parametrii accesarilor.
+    #           - pagina cand primeste tabel=id,url , afiseaza doar parametrii id, url ai accesarilor. Alti parametrii ('pagina', 'data', 'parametri', 'ip_client').
     tabel = request.GET.get('tabel')
     coloane_tabel = []
     randuri_tabel = []
@@ -267,7 +268,8 @@ def afis_log(request):
             "pagina_max": pagina_max
         }
     )
-
+#Lab 2 ex 5 - metoda de prelucrare a paginii /accesare[id] 
+#           - afișeaza toate informațiile despre o accesare
 def detalii_accesare(request,id_acc):
     accesare_gasita = None
     id_cautat = int(id_acc)
